@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: song_db
+    ports: ["3306:3306"]
+    volumes:
+      - ./sql/song_db.sql:/docker-entrypoint-initdb.d/01-song_db.sql
+  app:
+    build: .
+    ports: ["8080:8080"]
+    depends_on: [db]
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: song_db
